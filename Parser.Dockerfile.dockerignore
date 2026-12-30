@@ -1,0 +1,12 @@
+**
+!requirements-parser.txt
+!backend/
+!backend/**/*.py
+!backend/*.py
+backend/database/
+backend/repositories/
+backend/models/
+backend/services/*document_service.py
+backend/services/parsing_queue.py
+backend/services/*product_service.py
+backend/services/project_service.py
