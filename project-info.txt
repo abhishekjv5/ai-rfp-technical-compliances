@@ -1,0 +1,595 @@
+AI RFP & Technical Compliance Agent	 	
+Develop an application that reads customer RFPs and compares requirements against OEM specifications.	 	
+ 	 	 
+Capabilities:	 	
+ 	 	 
+Read RFP documents.	 	
+Extract technical requirements.	 	
+Read OEM datasheets.	 	
+Compare specifications.	 	
+Identify compliance and deviations.	 	
+Highlight missing information.	 	
+Generate compliance matrices.	 	
+ 	 	
+Example:	 	
+ 	 	 
+Customer requests:	 
+ 	 	 
+25 GbE connectivity.	
+Dual controllers.	 
+500 TB usable storage.	
+Five-year warranty.	 
+ 	 	
+The agent should compare these requirements against the proposed product datasheet and generate a compliance report.	 	Prepare a technical proposal based on this requirement.
+ 	 	 
+Final deliverable: AI RFP Analysis & Compliance Portal.	 	Integrations to explore:
+ 	 	 
+ 	 	
+You're right. You don't want a generic roadmap or a new technology stack. You want the complete professional, phase-wise implementation plan we originally established for your actual AI RFP project, with all the modules, submodules, technologies, and deliverables.
+
+We'll retain your existing technology decisions. No replacement of Streamlit with React, no replacement of PostgreSQL, and no unnecessary framework changes.
+AI RFP & Technical Compliance Agent
+Complete project implementation roadmap
+Project objective
+
+Build an AI-powered application that accepts customer RFPs and OEM technical datasheets, understands their contents, extracts technical requirements, compares them intelligently, identifies compliance and deviations, and generates professional technical compliance reports and proposals.
+
+Final deliverable: AI RFP Analysis & Compliance Portal.
+Implementation structure
+
+14 chapters
+
+Architecture
+
+AI-first, modular
+
+Development approach
+
+Local → tested → deployable
+
+
+1. Technology stack – retain the existing stack
+These are the technologies already selected for the project.
+Layer	Selected technology
+Programming language	Python 3.12
+Frontend	Streamlit
+Backend/API	FastAPI + Uvicorn
+Database	PostgreSQL 16
+Vector database	pgvector
+ORM	SQLAlchemy
+Database migrations	Alembic
+PostgreSQL driver	psycopg
+AI providers	OpenAI SDK + Mistral SDK
+AI orchestration	LangChain
+PDF processing	PyMuPDF + pypdf
+Word processing	python-docx
+Excel processing	openpyxl
+Data processing	Pandas + NumPy
+Fuzzy matching	RapidFuzz
+Keyword retrieval	rank-bm25
+Reporting	ReportLab + Jinja2
+Charts	Plotly
+Validation	Pydantic
+Testing	pytest
+Code quality	Ruff + Black
+Containerization	Docker
+Architecture decision: Streamlit remains our initial user interface. React/MUI is a possible later enhancement, not a replacement in the current implementation plan.
+2. Complete phase-wise implementation
+The project is divided into 14 chapters, with each chapter building on the previous one.
+Chapter 1 – Project planning and architecture
+Foundation
+Objective: Define how the complete application will work before implementing individual modules.
+Implementation
+1. Define project objectives and functional requirements.
+2. Define user roles:
+   - Administrator
+   - Presales engineer
+   - Technical engineer
+   - Sales user
+3. Define the application workflow.
+4. Design the high-level architecture.
+5. Identify frontend, backend, database and AI responsibilities.
+6. Define document ingestion and processing workflow.
+7. Define the compliance analysis workflow.
+8. Define security and data-handling requirements.
+Architecture
+Streamlit User InterfaceFastAPI BackendApplication ServicesDocument ProcessingAI and RAG EngineCompliance EnginePostgreSQLpgvectorReport Generation
+
+
+
+
+
+Deliverable: Project architecture, workflow definitions and technical design.
+Chapter 2 – Development environment and project foundation
+Objective: Establish a consistent development environment and application structure.
+Implementation
+1. Configure Python 3.12.
+2. Create and configure the virtual environment.
+3. Install and validate dependencies.
+4. Configure Git and repository structure.
+5. Configure Docker and Docker Compose.
+6. Configure PostgreSQL container.
+7. Configure pgvector extension.
+8. Create environment-variable configuration.
+9. Establish application logging.
+10. Create initial application entry points.
+Technologies
+- Python 3.12
+- Docker Desktop
+- PostgreSQL 16
+- pgvector
+- Git
+- python-dotenv
+- Pydantic Settings
+Deliverable: Working development environment with PostgreSQL and Docker.
+Chapter 3 – Configuration and database connectivity
+Objective: Establish the application's database and configuration infrastructure.
+Implementation
+1. Create central configuration management.
+2. Configure database connection settings.
+3. Implement SQLAlchemy engine.
+4. Configure connection pooling.
+5. Create database session management.
+6. Implement database health checks.
+7. Configure application logging.
+8. Establish separate development and testing configurations.
+9. Validate database connectivity.
+Technologies
+- SQLAlchemy
+- psycopg
+- PostgreSQL
+- Pydantic
+- Alembic
+Deliverable: Stable database connectivity and configuration layer.
+Chapter 4 – Database architecture and ORM implementation
+Objective: Design the database structure for the complete RFP compliance workflow.
+Core database entities
+The original database design includes nine principal models.
+Model	Responsibility
+User	Application users
+Project	Customer RFP projects
+OEMProduct	Proposed OEM products
+Document	Uploaded RFP and OEM documents
+ParsingJob	Document processing jobs
+DocumentChunk	Parsed document content
+SemanticChunk	Semantic content and embeddings
+Requirement	Extracted technical requirements
+AnalysisRun	Compliance analysis execution
+ComplianceResult	Compliance outcome and evidence
+The project also uses supporting evidence structures, including ComplianceEvidence, where required by the implementation.
+Implementation
+1. Define SQLAlchemy declarative base.
+2. Define UUID primary keys.
+3. Define foreign-key relationships.
+4. Define unique constraints and indexes.
+5. Implement JSONB fields where structured data is required.
+6. Configure timestamps.
+7. Configure pgvector-compatible embedding columns.
+8. Define cascade and deletion behaviour.
+9. Validate ORM relationships.
+Deliverable: Complete relational database model architecture.
+Chapter 5 – Database migrations and schema management
+Objective: Make database schema changes reproducible and manageable.
+Implementation
+1. Configure Alembic.
+2. Connect Alembic to SQLAlchemy models.
+3. Generate initial migrations.
+4. Create PostgreSQL tables.
+5. Enable the pgvector extension.
+6. Create vector indexes.
+7. Validate foreign-key relationships.
+8. Test upgrade and downgrade operations.
+9. Establish migration version management.
+Deliverable: Version-controlled database schema.
+Chapter 6 – Repository layer and database operations
+Objective: Create a clean data-access layer between the database and application services.
+Implementation
+1. Create base repository.
+2. Implement CRUD operations.
+3. Implement project repository.
+4. Implement document repository.
+5. Implement OEM product repository.
+6. Implement parsing-job repository.
+7. Implement requirement repository.
+8. Implement compliance-result repository.
+9. Implement semantic-chunk repository.
+10. Add filtering, pagination and search.
+11. Implement transaction management.
+12. Write repository integration tests.
+Technologies
+- SQLAlchemy
+- PostgreSQL
+- Pydantic
+- pytest
+Deliverable: Reusable database-access layer.
+Chapter 7 – Backend service layer and API development
+Objective: Implement the business logic and API endpoints.
+Implementation
+1. Establish FastAPI application.
+2. Configure routers and API versioning.
+3. Create request and response schemas.
+4. Implement project management services.
+5. Implement OEM product services.
+6. Implement RFP document services.
+7. Implement OEM document services.
+8. Implement parsing-job services.
+9. Implement requirement management services.
+10. Implement compliance-analysis services.
+11. Implement exception handling.
+12. Implement API validation and response standards.
+API examples
+API	Responsibility
+/projects	Project management
+/documents	Document upload and management
+/oem-products	OEM product management
+/parsing	Document parsing
+/requirements	Requirement management
+/analysis	Compliance analysis
+/reports	Report generation
+Deliverable: Functional backend services and API infrastructure.
+Chapter 8 – Document ingestion, parsing and intelligent extraction
+Core document foundation
+Objective: Process real-world RFPs and OEM documents while preserving their original technical context.
+
+This chapter is particularly important because RFP documents are not always clean PDFs or ordinary text documents.
+8.1 Document ingestion
+- Upload RFP documents.
+- Upload OEM datasheets.
+- Validate file types and content.
+- Validate document size.
+- Calculate document hashes.
+- Store document metadata.
+- Track document versions.
+- Associate documents with projects and OEM products.
+8.2 Document parsing
+- Extract PDF text.
+- Extract Word paragraphs and tables.
+- Extract Excel sheets and cells.
+- Extract PowerPoint content where supported.
+- Extract images and embedded content.
+- Preserve page, table, sheet and cell references.
+8.3 OCR and layout understanding
+- Process scanned PDFs.
+- Perform image OCR.
+- Extract text from tables.
+- Understand document layout.
+- Preserve coordinates and page references.
+- Support OCR correction and review.
+8.4 Intelligent document processing
+- Classify document types.
+- Identify relevant technical sections.
+- Identify tables and specification blocks.
+- Separate headings and paragraphs.
+- Clean extracted text without losing technical meaning.
+- Handle malformed or incomplete documents.
+8.5 Intelligent chunking
+- Create context-aware chunks.
+- Preserve source document references.
+- Preserve page and table references.
+- Avoid breaking technical specifications unnecessarily.
+- Associate chunks with document and project IDs.
+Technologies
+- PyMuPDF
+- pypdf
+- python-docx
+- openpyxl
+- Pandas
+- NumPy
+- OCR and layout-aware AI processing
+- Docker-based document processing
+Deliverable: Document ingestion and parsing pipeline with source provenance.
+Chapter 9 – AI integration and RAG implementation
+AI intelligence layer
+Objective: Enable the application to understand technical documents and retrieve relevant specifications using AI.
+9.1 AI provider integration
+- Integrate OpenAI SDK.
+- Integrate Mistral SDK.
+- Establish provider configuration.
+- Implement model selection.
+- Implement prompt management.
+- Implement structured AI responses.
+- Configure timeout and retry handling.
+- Implement token and cost tracking.
+9.2 AI-based information extraction
+- Understand technical RFP content.
+- Identify technical requirements.
+- Extract OEM specifications.
+- Identify technical parameters.
+- Extract quantities and units.
+- Understand tables and complex technical descriptions.
+9.3 Embedding generation
+- Select embedding model.
+- Generate document embeddings.
+- Generate semantic chunk embeddings.
+- Validate embedding dimensions.
+- Store embeddings in PostgreSQL using pgvector.
+9.4 Semantic search and retrieval
+- Implement vector similarity search.
+- Implement keyword search using BM25.
+- Implement fuzzy matching using RapidFuzz.
+- Implement hybrid retrieval.
+- Rank relevant technical specifications.
+- Retrieve supporting document evidence.
+9.5 RAG implementation
+- Retrieve relevant document chunks.
+- Construct context-aware prompts.
+- Pass relevant evidence to the AI model.
+- Generate grounded responses.
+- Validate references and source evidence.
+- Avoid unsupported technical conclusions.
+Technologies
+- OpenAI SDK
+- Mistral SDK
+- LangChain
+- PostgreSQL
+- pgvector
+- rank-bm25
+- RapidFuzz
+Deliverable: AI-powered document understanding, embeddings and retrieval pipeline.
+Chapter 10 – Technical compliance analysis engine
+Core business logic
+Objective: Compare customer requirements against proposed OEM specifications and generate reliable compliance results.
+10.1 Requirement extraction
+Extract structured requirements such as:
+- Connectivity requirements.
+- Controller requirements.
+- Storage capacity.
+- Performance requirements.
+- Availability requirements.
+- Warranty requirements.
+- Support requirements.
+10.2 Requirement normalization
+- Normalize technical terminology.
+- Normalize units.
+- Handle different representations of values.
+- Extract numerical constraints.
+- Identify minimum and maximum requirements.
+- Distinguish mandatory and optional requirements.
+10.3 OEM specification extraction
+- Extract OEM product specifications.
+- Identify model and product information.
+- Extract technical capabilities.
+- Identify supported configurations.
+- Preserve source evidence.
+10.4 Specification matching
+- Match requirements with OEM specifications.
+- Use semantic retrieval.
+- Use keyword matching.
+- Use technical parameter matching.
+- Handle synonyms and alternative terminology.
+10.5 Compliance evaluation
+The engine should classify requirements into:
+Status	Meaning
+Compliant	Requirement is fully satisfied
+Non-Compliant	OEM specification does not satisfy the requirement
+Partially Compliant	Requirement is only partly satisfied
+Not Specified	Information is unavailable in the supplied documentation
+Requires Clarification	More information is required to determine compliance
+10.6 Evidence and validation
+- Attach evidence to each result.
+- Record source document and page.
+- Include OEM specification references.
+- Validate numeric comparisons deterministically.
+- Prevent unsupported AI-generated conclusions.
+- Provide explanations for deviations.
+Technologies
+- Python
+- AI providers
+- LangChain
+- Pydantic
+- PostgreSQL
+- pgvector
+- NumPy
+Deliverable: Technical compliance engine with evidence-backed results.
+Chapter 11 – Streamlit frontend and application portal
+Objective: Build the user-facing application.
+11.1 Application dashboard
+- Project overview.
+- Recent RFP projects.
+- OEM product information.
+- Document processing status.
+- Compliance analysis summaries.
+11.2 Project management interface
+- Create projects.
+- Update project information.
+- View project details.
+- Manage project documents.
+11.3 Document management interface
+- Upload RFP.
+- Upload OEM datasheets.
+- View uploaded documents.
+- Track parsing status.
+- Preview extracted content.
+11.4 Requirement management interface
+- Display extracted requirements.
+- Display technical parameters.
+- Edit incorrect extraction results.
+- Review source evidence.
+- Manage requirement status.
+11.5 Compliance analysis interface
+- Select OEM products.
+- Start compliance analysis.
+- View compliance results.
+- View deviations.
+- Review missing information.
+- Inspect source evidence.
+11.6 Review interface
+- Allow technical users to review AI results.
+- Correct classifications.
+- Add comments.
+- Approve or reject results.
+- Maintain review history.
+Technologies
+- Streamlit
+- Plotly
+- Pandas
+- FastAPI
+Deliverable: Functional AI RFP Analysis & Compliance Portal.
+Chapter 12 – Compliance matrix and technical proposal generation
+Objective: Generate professional documents from the analysis results.
+12.1 Compliance matrix
+Generate a structured matrix containing:
+- Requirement ID.
+- Customer requirement.
+- Technical parameter.
+- Proposed OEM specification.
+- Compliance status.
+- Deviation.
+- Evidence reference.
+- Comments.
+12.2 Compliance reporting
+- Executive summary.
+- Overall compliance percentage.
+- Compliant requirements.
+- Non-compliant requirements.
+- Partially compliant requirements.
+- Missing information.
+- Technical deviations.
+12.3 Technical proposal generation
+- Customer requirement summary.
+- Proposed OEM solution.
+- Product specifications.
+- Compliance explanation.
+- Technical deviations.
+- Assumptions and clarifications.
+- Warranty and support details.
+12.4 Export functionality
+- PDF reports.
+- Excel compliance matrices.
+- Professional technical proposal documents.
+Technologies
+- ReportLab
+- Jinja2
+- openpyxl
+- Pandas
+Deliverable: Automated compliance matrix, technical compliance report and proposal generation.
+Chapter 13 – Security, testing and quality assurance
+Objective: Make the application reliable, secure and suitable for internal enterprise use.
+13.1 Application security
+- User authentication.
+- Role-based access control.
+- Secure document handling.
+- Input validation.
+- API access controls.
+- Secure secret management.
+- Document access restrictions.
+13.2 AI security
+- Validate AI outputs.
+- Protect against prompt injection in uploaded documents.
+- Prevent unsupported compliance conclusions.
+- Preserve evidence traceability.
+- Control provider access to confidential documents.
+- Implement AI usage and cost controls.
+13.3 Testing
+- Unit testing.
+- Integration testing.
+- API testing.
+- Document parsing testing.
+- OCR testing.
+- AI extraction evaluation.
+- Retrieval evaluation.
+- Compliance accuracy testing.
+- Report generation testing.
+13.4 Performance and reliability
+- Database query optimization.
+- Document processing performance.
+- Background job recovery.
+- Error handling.
+- Retry management.
+- Logging and monitoring.
+Technologies
+- pytest
+- Ruff
+- Black
+- Pydantic
+- Docker
+Deliverable: Tested, secured and quality-validated application.
+Chapter 14 – Deployment and maintenance
+Objective: Prepare the application for internal enterprise deployment.
+Implementation
+1. Finalize Docker configurations.
+2. Configure production environment variables.
+3. Configure PostgreSQL deployment.
+4. Configure application services.
+5. Configure persistent document storage.
+6. Configure backup and recovery.
+7. Configure logging and monitoring.
+8. Deploy backend services.
+9. Deploy Streamlit frontend.
+10. Validate production connectivity.
+11. Perform deployment testing.
+12. Establish maintenance and upgrade procedures.
+Technologies
+- Docker
+- Docker Compose
+- PostgreSQL
+- FastAPI
+- Streamlit
+- Azure infrastructure when deployment is required
+Deliverable: Deployable internal AI RFP Compliance Portal.
+3. End-to-end application workflow
+This is how all 14 chapters eventually connect to deliver the final product.
+Create RFP ProjectUpload Customer RFPUpload OEM DatasheetsDocument ValidationParsing and OCRAI Document UnderstandingExtract Technical RequirementsExtract OEM SpecificationsRequirement NormalizationSpecification NormalizationHybrid Retrieval and MatchingCompliance Analysis EngineValidate Technical ValuesAttach Source EvidenceHuman Review and ApprovalCompliance MatrixTechnical Compliance ReportTechnical Proposal
+
+
+
+
+
+4. Example of the final application output
+Customer submits these requirements:
+Parameter	Customer requirement
+Network connectivity	25 GbE
+Controllers	Dual controllers
+Usable storage	500 TB
+Warranty	Five years
+The application extracts the proposed OEM specifications and produces a result like this:
+Requirement	OEM specification	Result
+25 GbE connectivity	25 GbE supported	Compliant
+Dual controllers	Dual controllers supported	Compliant
+500 TB usable storage	450 TB usable	Non-Compliant
+Five-year warranty	Warranty information unavailable	Not Specified
+It then generates:
+1. Requirement extraction report.
+2. OEM specification report.
+3. Technical compliance matrix.
+4. Deviation and missing-information report.
+5. Evidence references.
+6. Technical proposal.
+These values are illustrative, not actual product-analysis results.
+5. Implementation sequence and project milestones
+Milestone	Chapters	Expected outcome
+M1 – Foundation	1–3	Environment and architecture
+M2 – Database	4–6	Database and repository layer
+M3 – Backend	7	Backend services and APIs
+M4 – Document intelligence	8	Ingestion, parsing and OCR
+M5 – AI intelligence	9	Embeddings, retrieval and RAG
+M6 – Compliance engine	10	Technical comparison and reasoning
+M7 – Portal	11	User-facing application
+M8 – Reporting	12	Compliance reports and proposals
+M9 – Quality	13	Security and testing
+M10 – Deployment	14	Deployable application
+6. Where the current repository fits
+Based on our previous repository review, this is not a plan to restart your project. A significant part of the foundation has already been implemented.
+Already implemented substantially
+- Environment and Docker foundation.
+- PostgreSQL and pgvector.
+- SQLAlchemy models and Alembic migrations.
+- Repository layer.
+- Document ingestion and validation.
+- Document parsing and OCR review.
+- Parser isolation.
+- AI provider contracts and adapters.
+- Initial semantic indexing foundation.
+- Streamlit document-management interface.
+- Automated tests for existing functionality.
+Main implementation work remaining
+- Complete AI-based RFP requirement extraction.
+- OEM technical specification extraction.
+- Intelligent technical normalization.
+- Complete hybrid retrieval and RAG.
+- Evidence-grounded compliance reasoning.
+- Compliance result review and approval.
+- Compliance matrix and technical proposal generation.
+- Authentication, RBAC and production hardening.
+Our next implementation milestone should be the AI requirement-extraction pipeline, building on the current document parsing and AI foundation rather than rewriting them.
+
